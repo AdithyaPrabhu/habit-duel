@@ -4,6 +4,8 @@ import { DEFAULT_GOALS } from './defaults.js'
 import { addDays, DOW, fmt, monthStart, parse, prettyDay, today, weekDays } from './dates.js'
 import Join from './Join.jsx'
 import GoalsEditor from './GoalsEditor.jsx'
+import MealPhoto from './MealPhoto.jsx'
+import { isMealGoal } from './photos.js'
 
 const LS_KEY = 'habit-duel-session'
 const loadSession = () => {
@@ -280,12 +282,13 @@ function Main({ session, onLeave }) {
           {viewedGoals.map((g) => {
             const on = ticked.has(g.id)
             return (
-              <li key={g.id}>
+              <li key={g.id} className="goalItem">
                 <label className={'goal' + (on ? ' done' : '') + (isMine ? '' : ' ro')}>
                   <input type="checkbox" checked={on} disabled={!isMine} onChange={() => toggle(g)} />
                   <span className="gname">{g.name}</span>
                   <span className="pts">+{g.points}</span>
                 </label>
+                {isMine && isMealGoal(g.name) && <MealPhoto goalId={g.id} day={day} />}
               </li>
             )
           })}
