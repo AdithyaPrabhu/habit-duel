@@ -8,6 +8,7 @@ export const DEFAULT_GOALS = [
   { name: 'Dinner protein target', points: 1 },
   { name: 'Gym (weight training)', points: 4 },
   { name: 'Cardio outside the gym', points: 2 },
-  { name: 'Pursued a hobby', points: 1 },
-  { name: 'Skilled up', points: 1 },
+  { name: 'Cardio outside the gym', points: 2 },
+  { name: 'Pursued a hobby', points: 4 },
+  { name: 'Skilled up', points: 6 },
 ]
